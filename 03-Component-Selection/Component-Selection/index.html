@@ -356,29 +356,12 @@
   
   
     <li class="md-tabs__item">
-      <a href="../../09-Reflection/Reflection/" class="md-tabs__link">
+      <a href="../../09-Resources/Resources/" class="md-tabs__link">
         
   
     
   
-  Reflection
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../../Appendix/" class="md-tabs__link">
-        
-  
-    
-  
-  Appendix
+  Resources
 
       </a>
     </li>
@@ -604,6 +587,15 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#final-major-component-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final Major Component Summary
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -744,31 +736,11 @@
   
   
     <li class="md-nav__item">
-      <a href="../../09-Reflection/Reflection/" class="md-nav__link">
+      <a href="../../09-Resources/Resources/" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    Reflection
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../Appendix/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    Appendix
+    Resources
   </span>
   
 
@@ -859,6 +831,15 @@
         
       </ul>
     </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#final-major-component-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final Major Component Summary
+    </span>
+  </a>
   
 </li>
         
@@ -1055,6 +1036,70 @@
 <td><strong>Adam Tech 9V 3A Power Supply</strong></td>
 <td><strong>Rationale</strong></td>
 <td>The ADVANTECH supply provides the required 9V DC input with up to 3A of available current, giving the system sufficient power and current margin for the Main Controller and RGB LED arrays. The supply was already available for the project, eliminating the cost and lead time of purchasing another external supply.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="final-major-component-summary">Final Major Component Summary</h2>
+<p>The following table summarizes the final major components selected for the Main Controller subsystem. Passive components, connectors, pushbuttons, and other supporting components are not included.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Manufacturer / Part Number</th>
+<th style="text-align: right;">Quantity</th>
+<th>Function in Project</th>
+<th>Selection Rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microcontroller</td>
+<td>Microchip PIC18F57Q43 Curiosity Nano</td>
+<td style="text-align: right;">1</td>
+<td>Main system controller responsible for processing environmental inputs, user controls, PWM generation, RGB lighting control, status indicators, and system test functions</td>
+<td>Provides the required GPIO, hardware PWM, timers, and processing capability while supporting development through MPLAB X IDE and MCC Melody</td>
+</tr>
+<tr>
+<td>Red LED</td>
+<td>Cree LED C5SMF-RJF-CT0W0BB2</td>
+<td style="text-align: right;">Multiple</td>
+<td>Provides the red component of the RGB ambient-lighting system</td>
+<td>Meets the electrical and physical requirements of the LED array and can be combined with the green and blue channels to generate multiple colors</td>
+</tr>
+<tr>
+<td>Green LED</td>
+<td>Cree LED C5SMF-GJE-CX14Q7T2</td>
+<td style="text-align: right;">Multiple</td>
+<td>Provides the green component of the RGB ambient-lighting system</td>
+<td>Meets the electrical and physical requirements of the LED array and allows additional colors to be produced through RGB color mixing</td>
+</tr>
+<tr>
+<td>Blue LED</td>
+<td>Cree LED C5SMF-BJF-CR0U0351</td>
+<td style="text-align: right;">Multiple</td>
+<td>Provides the blue component of the RGB ambient-lighting system</td>
+<td>Meets the electrical and physical requirements of the LED array and completes the three-color RGB lighting system</td>
+</tr>
+<tr>
+<td>N-Channel MOSFET</td>
+<td>2N7000</td>
+<td style="text-align: right;">5</td>
+<td>Provides low-side switching of the five LED banks under PWM control from the PIC18F57Q43</td>
+<td>Provides a simple method of controlling the LED strings while allowing the PIC PWM outputs to control brightness independently of the LED load current</td>
+</tr>
+<tr>
+<td>5 V Voltage Regulator</td>
+<td>LM7805CT</td>
+<td style="text-align: right;">1</td>
+<td>Converts the external 9 VDC supply to the regulated 5 VDC rail required by the controller circuitry</td>
+<td>Provides the required regulated 5 V output and was previously constructed and verified during the power-supply design lab</td>
+</tr>
+<tr>
+<td>External DC Power Supply</td>
+<td>9 VDC, 3 A Supply</td>
+<td style="text-align: right;">1</td>
+<td>Provides primary DC power to the Main Controller subsystem and LED circuitry</td>
+<td>Provides up to 27 W of available power and sufficient current capacity for the controller and RGB LED loads</td>
 </tr>
 </tbody>
 </table>
