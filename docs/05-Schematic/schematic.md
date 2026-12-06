@@ -13,4 +13,4 @@ The schematic shown below is for the Dohicky device. It uses two inputs from the
 
 ## Resouces
 
-The schematic as a PDF download is available [*here*](Schematic4.pdf), and the Zip folder of the project [*here*](Subsystem2.zip).
+The schematic as a PDF download is available [*here*](Schematic4.pdf), and the Zip folder of the project [*here*](FINALDESIGN.zip).
