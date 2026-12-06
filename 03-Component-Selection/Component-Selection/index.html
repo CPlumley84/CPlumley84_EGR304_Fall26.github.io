@@ -590,6 +590,15 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#external-power-supply" class="md-nav__link">
+    <span class="md-ellipsis">
+      External Power Supply
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -839,6 +848,15 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#external-power-supply" class="md-nav__link">
+    <span class="md-ellipsis">
+      External Power Supply
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -898,6 +916,18 @@
 <td>Less control over individual LEDs.</td>
 </tr>
 <tr>
+<td><a href="https://www.digikey.com/en/products/detail/onsemi/BS170/244280">MOSFET BS170</a></td>
+<td><img alt="" src="../BS170.png" /> Option 3: BS170 N-Channel MOSFET — $0.45 each</td>
+<td>Through-hole TO-92 package is easy to use on the PCB. Rated for up to 60V and 500mA, providing more current capacity than required by the LED banks.</td>
+<td>On-resistance is specified with a higher gate-drive voltage than the PIC output, making it less desirable for direct microcontroller control.</td>
+</tr>
+<tr>
+<td><a href="https://www.digikey.com/en/products/detail/onsemi/2N7000/244278">MOSFET 2N7000</a></td>
+<td><img alt="" src="../2N7000.png" /> Option 4: onsemi 2N7000 N-Channel MOSFET</td>
+<td>Through-hole package. 60V rating provides substantial voltage margin. Simple low-side switching configuration is compatible with the LED-array design.</td>
+<td>Limited current capability compared with larger power MOSFETs.</td>
+</tr>
+<tr>
 <td><strong>Selection</strong></td>
 <td><strong>MOSFET 2N7000</strong></td>
 <td><strong>Rationale</strong></td>
@@ -935,6 +965,18 @@
 <td>Single LED color selection will not provide enough for the ambient lighting design. Lumen output is low.</td>
 </tr>
 <tr>
+<td><a href="https://www.digikey.com/en/products/detail/kingbright/WP154A4SUREQBFZGC/3084119">WP154A4SUREQBFZGC</a></td>
+<td><img alt="" src="../WP15.png" /> Option 4: Kingbright WP154A4SUREQBFZGC RGB LED</td>
+<td>Red, green, and blue LEDs are integrated into one 5mm through-hole package. Common-cathode configuration allows independent control of all three colors. Red, green, and blue can be mixed to produce multiple colors.</td>
+<td>More expensive per LED than the individual Cree LEDs. A single RGB package provides less physical separation of the individual colors.</td>
+</tr>
+<tr>
+<td><a href="https://www.digikey.com/en/products/detail/kingbright/WP154A4SUREQBFZGW/2261457">WP154A4SUREQBFZGW</a></td>
+<td><img alt="" src="../WP154.png" /> Option 5: Kingbright WP154A4SUREQBFZGW Diffused RGB LED</td>
+<td>Combines red, green, and blue in one 5mm through-hole package. Diffused lens provides more even color mixing and a wider viewing angle. Common-cathode design permits independent control of each color.</td>
+<td>Higher cost than the individual LEDs. Integrated RGB package would require a different PCB layout from the selected individual LED design.</td>
+</tr>
+<tr>
 <td><strong>Selection</strong></td>
 <td><strong>All three LEDs will be used</strong></td>
 <td><strong>Rationale</strong></td>
@@ -943,9 +985,79 @@
 </tbody>
 </table>
 <h3 id="power-management">Power Management</h3>
-<p><strong>2156-LM7805CT-ND</strong>:Linear Voltage Regulator IC Positive Fixed 1 Output 1.5A TO-220-3 used to create 5v DC from the 9v DC 3A power supply. Product was selected from the power supply design lab. 
-<img alt="" src="../VoltReg.png" />
-Link to Digikey <a href="https://www.digikey.com/en/products/detail/rochester-electronics-llc/LM7805CT/12600247">"Link to part"</a> </p>
+<table>
+<thead>
+<tr>
+<th>Solution</th>
+<th>Description</th>
+<th>Pros</th>
+<th>Cons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.digikey.com/en/products/detail/rochester-electronics-llc/LM7805CT/12600247">LM7805CT</a></td>
+<td><img alt="" src="../VoltReg.png" /> Option 1: 2156-LM7805CT-ND — 5V, 1.5A Linear Voltage Regulator</td>
+<td>Provides the required regulated 5V output from the 9V external supply. Through-hole TO-220 package is easy to implement. Product was already tested during the power supply design lab.</td>
+<td>Linear regulation dissipates the voltage difference as heat and is less efficient than a switching regulator.</td>
+</tr>
+<tr>
+<td><a href="https://www.digikey.com/en/products/detail/stmicroelectronics/L7805CV/585964">L7805CV</a></td>
+<td><img alt="" src="../L7805CV.png" /> Option 2: STMicroelectronics L7805CV — $1.08 each</td>
+<td>Fixed 5V output with up to 1.5A current capability. Through-hole TO-220 package. Over-temperature and short-circuit protection.</td>
+<td>Linear regulator produces heat when reducing 9V to 5V. Requires external capacitors for proper operation.</td>
+</tr>
+<tr>
+<td><a href="https://www.digikey.com/en/products/detail/texas-instruments/UA7805CKCS/521612">UA7805CKCS</a></td>
+<td><img alt="" src="../UA7805CKCS.png" /> Option 3: Texas Instruments UA7805CKCS — $2.54 each</td>
+<td>Fixed 5V output with 1.5A current capability. Through-hole TO-220-3 package. Provides over-temperature and reverse-polarity protection.</td>
+<td>More expensive than the other 7805 options. Linear design is less efficient than a switching regulator.</td>
+</tr>
+<tr>
+<td><strong>Selection</strong></td>
+<td><strong>LM7805CT</strong></td>
+<td><strong>Rationale</strong></td>
+<td>The LM7805CT provides the required regulated 5V output from the 9V supply and has sufficient current capability for the control circuitry. The component was previously selected, constructed, and tested during the power supply design lab, reducing design risk for the final project.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="external-power-supply">External Power Supply</h3>
+<table>
+<thead>
+<tr>
+<th>Solution</th>
+<th>Description</th>
+<th>Pros</th>
+<th>Cons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.digikey.com/en/products/detail/advantech-corporation/PSA-A45WM-U/14301869?s=N4IgjCBcoCwBxVAYygMwIYBsDOBTANCAPZQDaIATDAJwCsAbAAwgC6hADgC5QgDKnAJwCWAOwDmIAL6EAtBGggUkDDgLEylRnBitJ0yhoAKAeQDqAUQBKAAl4BVQ4YAyATV1A">Advan Tech TP02-0502500</a></td>
+<td><img alt="" src="../ADVANTECH.png" /> Option 1: Adam Tech External Power Supply — 9V DC, 3A, 27W</td>
+<td>Provides the required 9V DC input and up to 3A of available current. Already available for use with the project. Provides sufficient current margin for the controller and LED loads.</td>
+<td>Exact connector dimensions and other specifications should be verified from the physical supply label.</td>
+</tr>
+<tr>
+<td><a href="https://www.digikey.com/en/products/detail/bel-power-solutions/SDM24-9-UD-P6/14301627">SDM24-9-UD-P6</a></td>
+<td><img alt="" src="../SDM24.png" /> Option 2: Bel Power Solutions SDM24-9-UD-P6 — 9V DC, 3A, 27W</td>
+<td>Exact 9V and 3A electrical match for the project. Regulated output. Level VI efficiency. Active commercial product with multiple safety approvals.</td>
+<td>More expensive than using the power supply already available for the project. AC input cord is sold separately.</td>
+</tr>
+<tr>
+<td><a href="https://www.ampheo.com/product/rr9ke5410ccp-imr6b-25903599">GlobTek RR9KD3000CCPYIMR6B</a></td>
+<td><img alt="" src="../RR9K.png" /> Option 3: GlobTek RR9KD3000CCPYIMR6B — 9V DC, 3A, 27W</td>
+<td>Provides the same 9V, 3A, and 27W output capability as the selected supply. Regulated commercial supply with a wide AC input range.</td>
+<td>Requires purchase of an additional supply. Barrel connector must be verified for compatibility with the PCB power connector.</td>
+</tr>
+<tr>
+<td><strong>Selection</strong></td>
+<td><strong>Adam Tech 9V 3A Power Supply</strong></td>
+<td><strong>Rationale</strong></td>
+<td>The ADVANTECH supply provides the required 9V DC input with up to 3A of available current, giving the system sufficient power and current margin for the Main Controller and RGB LED arrays. The supply was already available for the project, eliminating the cost and lead time of purchasing another external supply.</td>
+</tr>
+</tbody>
+</table>
 
 
 
